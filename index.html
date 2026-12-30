@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nihongo Flashcards - Hiragana, Katakana & Kanji</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+    <header class="app-header">
+      <div class="header-top">
+        <h1>🇯🇵 Nihongo Flashcards</h1>
+        <button id="theme-toggle" class="theme-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+      <p class="subtitle">Learn Hiragana, Katakana & Beginner Kanji</p>
+    </header>
+
+
+    <!-- Deck Selection -->
+    <div class="controls-bar">
+      <div class="deck-tabs">
+        <button class="tab-btn active" data-deck="hiragana">Hiragana</button>
+        <button class="tab-btn" data-deck="katakana">Katakana</button>
+        <button class="tab-btn" data-deck="kanji">Kanji & Words</button>
+      </div>
+
+      <!-- Mode Toggle -->
+      <div class="mode-toggle">
+        <button id="mode-flip" class="mode-btn active">🔄 Study (Flip)</button>
+        <button id="mode-quiz" class="mode-btn">⌨️ Typing Quiz</button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-section">
+      <div class="progress-info">
+        <span id="card-counter">Card 1 of 46</span>
+        <span id="mastered-counter">⭐ Mastered: 0</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- 3D Flashcard -->
+    <div class="card-scene">
+      <div id="flashcard" class="card">
+        <!-- Front of Card -->
+        <div class="card-face card-front">
+          <div id="card-char" class="character">あ</div>
+          <p id="card-hint" class="card-hint">Click card or press Space to flip</p>
+        </div>
+
+        <!-- Back of Card -->
+        <div class="card-face card-back">
+          <div class="back-content">
+            <h2 id="card-romaji" class="romaji">a</h2>
+            <p id="card-meaning" class="meaning"></p>
+            <hr>
+            <div class="example-box">
+              <span class="label">Example Word:</span>
+              <p id="card-word" class="example-word">あめ (ame)</p>
+              <p id="card-word-meaning" class="example-meaning">Rain / Candy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing Quiz Input (Hidden in Flip Mode) -->
+    <div id="quiz-controls" class="quiz-section hidden">
+      <form id="quiz-form">
+        <input 
+          type="text" 
+          id="quiz-input" 
+          placeholder="Type romaji or meaning (e.g. 'a' or 'water')..." 
+          autocomplete="off"
+        />
+        <button type="submit" class="submit-btn">Check</button>
+      </form>
+      <p id="quiz-feedback" class="feedback-msg"></p>
+    </div>
+
+    <!-- Navigation & Mastery Buttons -->
+    <div class="nav-controls">
+      <button id="prev-btn" class="nav-btn">⬅️ Prev</button>
+      <button id="master-btn" class="master-btn">☆ Mark Mastered</button>
+      <button id="shuffle-btn" class="nav-btn" title="Shuffle Deck">🔀 Shuffle</button>
+      <button id="next-btn" class="nav-btn">Next ➡️</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

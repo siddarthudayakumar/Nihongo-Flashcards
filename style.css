@@ -1,0 +1,353 @@
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --primary: #e11d48; /* Japanese Red accent */
+  --primary-hover: #be123c;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --success: #16a34a;
+  --error: #dc2626;
+  --border: #e2e8f0;
+}
+
+/* Dark Mode Color Overrides */
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --primary: #fb7185; /* Softer rose accent for dark backgrounds */
+  --primary-hover: #f43f5e;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto; /* Ensures the app itself stays centered */
+  text-align: center;
+  position: relative;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Smooth transition when switching themes */
+body, .card-face, .tab-btn, .mode-btn, .nav-btn, .master-btn, #quiz-input {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.app-header {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.header-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.theme-btn {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%); /* Vertically centers it with the title */
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background-color 0.25s ease;
+}
+
+.theme-btn:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* Fix mastered button & input colors in dark mode */
+[data-theme="dark"] #quiz-input {
+  background: var(--card-bg);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .nav-btn,
+[data-theme="dark"] .master-btn {
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .master-btn.is-mastered {
+  background: #422006;
+  border-color: #ca8a04;
+  color: #fde047;
+}
+
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+/* Controls & Tabs */
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.deck-tabs, .mode-toggle {
+  display: flex;
+  background: var(--border);
+  padding: 4px;
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.tab-btn, .mode-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.tab-btn.active, .mode-btn.active {
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+/* Progress Section */
+.progress-section {
+  margin-bottom: 1.25rem;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.progress-bar-bg {
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  width: 2%;
+  transition: width 0.3s ease;
+}
+
+/* 3D Flashcard Scene */
+.card-scene {
+  perspective: 1000px;
+  height: 300px;
+  margin-bottom: 1.25rem;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1), box-shadow 0.3s;
+  cursor: pointer;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card.correct-glow {
+  box-shadow: 0 0 0 4px var(--success), 0 10px 25px rgba(22, 163, 74, 0.2);
+}
+
+.card.wrong-glow {
+  box-shadow: 0 0 0 4px var(--error), 0 10px 25px rgba(220, 38, 38, 0.2);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.character {
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.card-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Back of Card Content */
+.romaji {
+  font-size: 2.2rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.meaning {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  margin: 0.75rem 0;
+}
+
+.example-box .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.example-word {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.example-meaning {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Quiz Input Section */
+.quiz-section {
+  margin-bottom: 1.25rem;
+}
+
+.hidden {
+  display: none;
+}
+
+#quiz-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#quiz-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+}
+
+#quiz-input:focus {
+  border-color: var(--primary);
+}
+
+.submit-btn {
+  padding: 0.75rem 1.25rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: var(--primary-hover);
+}
+
+.feedback-msg {
+  min-height: 1.4rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Bottom Navigation */
+.nav-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nav-btn, .master-btn {
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nav-btn:hover {
+  background: var(--border);
+}
+
+.master-btn.is-mastered {
+  background: #fef08a;
+  border-color: #facc15;
+  color: #854d0e;
+}
